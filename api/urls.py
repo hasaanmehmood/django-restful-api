@@ -1,7 +1,6 @@
-from rest_framework.routers import DefaultRouter
-from .views import TaskViewSet
+from django.urls import path
+from .views import TaskListCreateView
 
-router = DefaultRouter()
-router.register(r'tasks', TaskViewSet, basename='task')
-
-urlpatterns = router.urls
+urlpatterns = [
+    path('tasks/', TaskListCreateView.as_view(), name='task-list-create'),
+]
